@@ -1,0 +1,212 @@
+/* Chocolates Section Styles */
+.chocolates {
+  padding: 60px 20px;
+  animation: fadeIn 2s ease-in 0.6s both;
+}
+
+.chocolates-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 40px;
+  font-weight: 600;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Big Featured Chocolate Styles */
+.big-chocolate-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50px;
+  animation: scaleIn 1s ease-out 0.8s both;
+}
+
+.big-chocolate-card {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 69, 19, 0.3),
+    rgba(255, 182, 193, 0.3)
+  );
+  backdrop-filter: blur(15px);
+  border-radius: 30px;
+  padding: 60px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.big-chocolate-card::before {
+  content: "✨";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 2rem;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.big-chocolate-card::after {
+  content: "✨";
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 2rem;
+  animation: sparkle 2s ease-in-out infinite 1s;
+}
+
+.big-chocolate-card:hover {
+  transform: translateY(-15px) scale(1.08);
+  background: linear-gradient(
+    135deg,
+    rgba(139, 69, 19, 0.4),
+    rgba(255, 182, 193, 0.4)
+  );
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.big-chocolate-emoji {
+  font-size: 8rem;
+  transition: transform 0.4s ease;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom: 20px;
+}
+
+.big-chocolate-card:hover .big-chocolate-emoji {
+  transform: rotate(360deg) scale(1.1);
+}
+
+.big-chocolate-text {
+  font-size: 1.5rem;
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+/* Sparkle animation */
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Float animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Scale in animation */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.chocolates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.chocolate-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.chocolate-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.chocolate-emoji {
+  font-size: 4rem;
+  transition: transform 0.3s ease;
+}
+
+.chocolate-card:hover .chocolate-emoji {
+  transform: rotate(15deg);
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .chocolates-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .chocolate-emoji {
+    font-size: 3rem;
+  }
+
+  .chocolates-title {
+    font-size: 1.5rem;
+  }
+
+  /* Big chocolate responsive */
+  .big-chocolate-card {
+    padding: 40px 30px;
+  }
+
+  .big-chocolate-emoji {
+    font-size: 5rem;
+  }
+
+  .big-chocolate-text {
+    font-size: 1.2rem;
+  }
+
+  .big-chocolate-card::before,
+  .big-chocolate-card::after {
+    font-size: 1.5rem;
+  }
+}

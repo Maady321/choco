@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Test</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        background: #f0f0f0;
+      }
+      .test-box {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      button {
+        background: #4caf50;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 10px 5px;
+      }
+      button:hover {
+        background: #45a049;
+      }
+      .status {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 5px;
+        background: #e3f2fd;
+        color: #1976d2;
+      }
+      .error {
+        background: #ffebee;
+        color: #c62828;
+      }
+      .success {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="test-box">
+      <h1>🎵 Audio Test Page</h1>
+      <p>This page tests if audio works in your browser.</p>
+
+      <h3>Test 1: Bensound Romantic</h3>
+      <button onclick="testAudio1()">▶️ Play Test 1</button>
+      <button onclick="stopAudio1()">⏹️ Stop</button>
+      <div id="status1" class="status">Click Play to test</div>
+
+      <h3>Test 2: SoundHelix</h3>
+      <button onclick="testAudio2()">▶️ Play Test 2</button>
+      <button onclick="stopAudio2()">⏹️ Stop</button>
+      <div id="status2" class="status">Click Play to test</div>
+
+      <h3>Instructions:</h3>
+      <ol>
+        <li>Click "Play Test 1" button</li>
+        <li>Wait a few seconds</li>
+        <li>Do you hear music?</li>
+        <li>If not, try Test 2</li>
+        <li>Check the status messages below each button</li>
+      </ol>
+    </div>
+
+    <audio id="audio1" preload="auto">
+      <source
+        src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <audio id="audio2" preload="auto">
+      <source
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <script>
+      const audio1 = document.getElementById("audio1");
+      const audio2 = document.getElementById("audio2");
+      const status1 = document.getElementById("status1");
+      const status2 = document.getElementById("status2");
+
+      // Test Audio 1
+      function testAudio1() {
+        status1.className = "status";
+        status1.textContent = "Loading...";
+
+        audio1.volume = 0.5;
+        audio1
+          .play()
+          .then(() => {
+            status1.className = "status success";
+            status1.textContent = "✅ Playing! Can you hear it?";
+          })
+          .catch((err) => {
+            status1.className = "status error";
+            status1.textContent = "❌ Error: " + err.message;
+          });
+      }
+
+      function stopAudio1() {
+        audio1.pause();
+        audio1.currentTime = 0;
+        status1.className = "status";
+        status1.textContent = "Stopped";
+      }
+
+      // Test Audio 2
+      function testAudio2() {
+        status2.className = "status";
+        status2.textContent = "Loading...";
+
+        audio2.volume = 0.5;
+        audio2
+          .play()
+          .then(() => {
+            status2.className = "status success";
+            status2.textContent = "✅ Playing! Can you hear it?";
+          })
+          .catch((err) => {
+            status2.className = "status error";
+            status2.textContent = "❌ Error: " + err.message;
+          });
+      }
+
+      function stopAudio2() {
+        audio2.pause();
+        audio2.currentTime = 0;
+        status2.className = "status";
+        status2.textContent = "Stopped";
+      }
+
+      // Event listeners for debugging
+      audio1.addEventListener("canplay", () => {
+        console.log("Audio 1 can play");
+      });
+
+      audio1.addEventListener("error", (e) => {
+        console.error("Audio 1 error:", e);
+        status1.className = "status error";
+        status1.textContent = "❌ Failed to load audio source";
+      });
+
+      audio2.addEventListener("canplay", () => {
+        console.log("Audio 2 can play");
+      });
+
+      audio2.addEventListener("error", (e) => {
+        console.error("Audio 2 error:", e);
+        status2.className = "status error";
+        status2.textContent = "❌ Failed to load audio source";
+      });
+    </script>
+  </body>
+</html>

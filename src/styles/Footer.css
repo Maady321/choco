@@ -1,0 +1,30 @@
+/* Footer Styles */
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  animation: fadeIn 3.5s ease-in 1.5s both;
+}
+
+.footer-text {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .footer-text {
+    font-size: 1rem;
+  }
+}
